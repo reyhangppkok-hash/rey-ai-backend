@@ -14,7 +14,15 @@ export default async function handler(req, res) {
   }
 
   try {
-    const { messages } = req.body;
+    const apiKey = process.env.GROQ_API_KEY;
+
+    if (!apiKey) {
+      return res.status(500).json({
+        error: "GROQ_API_KEY belum dikonfigurasi"
+      });
+    }
+
+    const { messages } = req.body || {};
 
     if (!Array.isArray(messages)) {
       return res.status(400).json({
@@ -28,18 +36,17 @@ export default async function handler(req, res) {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
-          "Authorization": `Bearer ${process.env.GROQ_API_KEY}`
+          "Authorization": `Bearer ${apiKey}`
         },
         body: JSON.stringify({
-          model: "llama-3.3-70b-versatile",
+          model: "openai/gpt-oss-120b",
           messages: [
             {
               role: "system",
-              content: "Kamu adalah REY AI, asisten AI yang cerdas, ramah, dan membantu."
+              content: "Kamu adalah REY AI, asisten AI yang cerdas, ramah, responsif, dan membantu. Gunakan bahasa Indonesia yang natural dan mudah dipahami."
             },
             ...messages
-          ],
-          temperature: 0.7
+          ]
         })
       }
     );
