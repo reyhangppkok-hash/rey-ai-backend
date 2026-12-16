@@ -580,4 +580,4 @@ export default async function handler(req, res) {
       error: "REY AI gagal memproses permintaan. Periksa konfigurasi provider atau coba lagi."
     });
   }
-        }
+}
